@@ -1,0 +1,84 @@
+{
+  "dashboard": {
+    "title": "DEV - Web Application Monitoring",
+    "tags": ["dev", "web-app"],
+    "timezone": "browser",
+    "schemaVersion": 16,
+    "version": 0,
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+        "type": "graph",
+        "title": "Requests per Second (Dev)",
+        "targets": [
+          {
+            "expr": "sum(rate(flask_http_request_total[1m])) by (instance)",
+            "legendFormat": "{{ instance }}",
+            "refId": "A"
+          }
+        ],
+        "yaxes": [
+          { "format": "reqps", "label": "Requests/sec" },
+          { "format": "short" }
+        ],
+        "legend": { "show": true, "values": true, "current": true }
+      },
+      {
+        "id": 2,
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+        "type": "graph",
+        "title": "Response Time (Dev)",
+        "targets": [
+          {
+            "expr": "rate(flask_http_request_duration_seconds_sum[5m]) / rate(flask_http_request_duration_seconds_count[5m])",
+            "legendFormat": "{{ instance }}",
+            "refId": "A"
+          }
+        ],
+        "yaxes": [
+          { "format": "s", "label": "Response Time" },
+          { "format": "short" }
+        ],
+        "legend": { "show": true, "values": true, "current": true }
+      },
+      {
+        "id": 3,
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+        "type": "singlestat",
+        "title": "Active Instances (Dev)",
+        "targets": [
+          {
+            "expr": "count(up{job=\"web-app\"} == 1)",
+            "refId": "A"
+          }
+        ],
+        "valueName": "current",
+        "format": "none",
+        "thresholds": "1,2",
+        "colors": ["#d44a3a", "#e0b400", "#299c46"],
+        "sparkline": { "show": true, "full": false }
+      },
+      {
+        "id": 4,
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+        "type": "graph",
+        "title": "HTTP Status Codes (Dev)",
+        "targets": [
+          {
+            "expr": "sum(rate(flask_http_request_total[1m])) by (status)",
+            "legendFormat": "HTTP {{ status }}",
+            "refId": "A"
+          }
+        ],
+        "yaxes": [
+          { "format": "reqps", "label": "Requests/sec" },
+          { "format": "short" }
+        ],
+        "legend": { "show": true, "values": true, "current": true }
+      }
+    ]
+  },
+  "overwrite": true
+}

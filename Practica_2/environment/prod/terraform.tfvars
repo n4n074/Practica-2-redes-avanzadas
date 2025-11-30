@@ -1,0 +1,19 @@
+#Especifica los valores para las variables
+environment = "prod"
+network_name = "prod-app-network"
+minio_port = 9002
+minio_console_port = 9003
+minio_user = "minioadmin"
+minio_password = "minioadmin1234"
+db_name = "appdb"
+db_user = "produser"
+db_password = "prodpassword123"
+db_port = 5432
+redis_port = 6379
+app_instances = 3
+app_port = 8100
+lb_port = 8081
+prometheus_port = 9091
+grafana_port = 3001
+grafana_user = "admin"
+grafana_password = "admin1234"
